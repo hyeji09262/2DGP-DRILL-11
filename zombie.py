@@ -66,10 +66,9 @@ class Zombie:
 
     def handle_collision(self, group, other):
         if group == 'zombie:ball':
-            game_world.remove_object(self)
-        if self.just_hit:
-            return
-        self.just_hit = True
+            if self.just_hit:
+                return
+            self.just_hit = True
 
 
 
