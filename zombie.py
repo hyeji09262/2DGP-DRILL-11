@@ -5,6 +5,8 @@ import game_world
 
 from pico2d import *
 
+from ball import Ball
+
 # zombie Run Speed
 PIXEL_PER_METER = (10.0 / 0.3)  # 10 pixel 30 cm
 RUN_SPEED_KMPH = 10.0  # Km / Hour
@@ -65,7 +67,7 @@ class Zombie:
         pass
 
     def handle_collision(self, group, other):
-        if group == 'zombie:ball' and isinstance(other,  Ball):
+        if group == 'zombie:ball' and isinstance(other, Ball):
             if self.just_hit:
                 return
             self.just_hit = True
