@@ -6,6 +6,7 @@ import game_framework
 
 from ball import Ball
 from state_machine import StateMachine
+from zombie import Zombie
 
 
 def space_down(e): # e is space down ?
