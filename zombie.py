@@ -65,7 +65,7 @@ class Zombie:
         pass
 
     def handle_collision(self, group, other):
-        if group == 'zombie:ball':
+        if group == 'zombie:ball' and isinstance(other,  Ball):
             if self.just_hit:
                 return
             self.just_hit = True
