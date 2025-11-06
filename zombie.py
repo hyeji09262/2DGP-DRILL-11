@@ -35,6 +35,7 @@ class Zombie:
         self.dir = random.choice([-1,1])
         self.scale = 1
         self.hit_count = 0
+        self.just_hit = False
 
 
     def get_bb(self):
