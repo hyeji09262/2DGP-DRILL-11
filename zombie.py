@@ -4,6 +4,7 @@ import game_framework
 import game_world
 
 from pico2d import *
+GROUND_Y = 30
 
 from ball import Ball
 
@@ -90,6 +91,7 @@ class Zombie:
             self.hit_count += 1
             if self.hit_count == 1:
                 self.scale *= 0.5
+                self.y -= 50
             else:
                 game_world.remove_object(self)
 
