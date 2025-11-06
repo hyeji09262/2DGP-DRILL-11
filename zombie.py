@@ -69,7 +69,7 @@ class Zombie:
             game_world.remove_object(self)
         if self.just_hit:
             return
-        self.jhust_hit = True
+        self.just_hit = True
 
 
 
