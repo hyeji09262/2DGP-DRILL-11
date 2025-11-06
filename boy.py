@@ -188,8 +188,13 @@ class Boy:
         if group == 'boy:ball':
             self.ball_count += 1
 
-        elif group == 'boy:zombie':
-            game_framework.quit()
+        if hasattr(other, 'erase'):
+            other.erase()
+        else:
+            try:
+                game_world.remove_object(other)
+            except:
+                pass
 
         self.hit_count += 1
         if self.hit_count == 1:
