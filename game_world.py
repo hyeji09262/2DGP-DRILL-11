@@ -26,6 +26,8 @@ def remove_collision_object(o):
             pairs[0].remove(o)
         if o in pairs[1]:
             pairs[1].remove(o)
+        if o in pairs[2]:
+            pairs[2].remove(o)
 
 def remove_object(o):
     for layer in world:
