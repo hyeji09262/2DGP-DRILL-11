@@ -187,3 +187,12 @@ class Boy:
     def handle_collision(self, group, other):
         if group == 'boy:ball':
             self.ball_count += 1
+
+        if hasattr(other, 'x'):
+            other.x()
+        else:
+            try:
+                game_world.remove_object(other)
+            except:
+                pass
+
