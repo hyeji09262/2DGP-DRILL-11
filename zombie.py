@@ -38,10 +38,13 @@ class Zombie:
         self.scale = 1
         self.hit_count = 0
         self.just_hit = False
+        self.draw_size = 200
+        self.bb_half = 100
 
 
     def get_bb(self):
-        return self.x - 100, self.y - 100, self.x + 100, self.y + 100
+        half = int(self.bb_half * self.scale)
+        return self.x - half, self.y - half, self.x + half, self.y + half
 
     def update(self):
         self.frame = (self.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % FRAMES_PER_ACTION
@@ -57,10 +60,12 @@ class Zombie:
 
 
     def draw(self):
+        w = int(self.draw_size * self.scale)
+        h = int(self.draw_size * self.scale)
         if self.dir < 0:
-            Zombie.images['Walk'][int(self.frame)].composite_draw(0, 'h', self.x, self.y, 200, 200)
+            Zombie.images['Walk'][int(self.frame)].composite_draw(0, 'h', self.x, self.y, w, h)
         else:
-            Zombie.images['Walk'][int(self.frame)].draw(self.x, self.y, 200, 200)
+            Zombie.images['Walk'][int(self.frame)].draw(self.x, self.y, w, h)
         draw_rectangle(*self.get_bb())
 
     def handle_event(self, event):
