@@ -77,5 +77,11 @@ class Zombie:
             else:
                 game_world.remove_object(other)
 
+            self.hit_count += 1
+            if self.hit_count == 1:
+                self.scale *= 0.5
+            else:
+                game_world.remove_object(self)
+
 
 
