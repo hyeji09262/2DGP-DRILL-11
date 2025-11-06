@@ -51,6 +51,8 @@ class Zombie:
         self.x = clamp(800, self.x, 1600)
         pass
 
+        self.just_hit = False
+
 
     def draw(self):
         if self.dir < 0:
@@ -65,6 +67,9 @@ class Zombie:
     def handle_collision(self, group, other):
         if group == 'zombie:ball':
             game_world.remove_object(self)
+        if self.just_hit:
+            return
+        self.jhust_hit = True
 
 
 
