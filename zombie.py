@@ -68,9 +68,10 @@ class Zombie:
 
     def handle_collision(self, group, other):
         if group == 'zombie:ball' and isinstance(other, Ball):
-            if self.just_hit:
+            if not getattr (other, 'active', True):
                 return
-            self.just_hit = True
+            if not getattr(other, 'from_boy',False):
+                return
 
             if hasattr(other, 'pop'):
                 other.pop()
