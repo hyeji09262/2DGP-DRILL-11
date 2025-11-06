@@ -199,4 +199,9 @@ class Boy:
         self.hit_count += 1
         if self.hit_count == 1:
             self.scale = 0.5
+        else:
+            try:
+                game_world.remove_object(self)
+            except:
+                pass
 
