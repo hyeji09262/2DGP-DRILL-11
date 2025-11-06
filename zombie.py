@@ -73,6 +73,10 @@ class Zombie:
             if not getattr(other, 'from_boy',False):
                 return
 
+            if self.just_hit:
+                return
+            self.just_hit = True
+
             if hasattr(other, 'pop'):
                 other.pop()
             else:
