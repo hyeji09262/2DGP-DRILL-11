@@ -196,3 +196,7 @@ class Boy:
             except:
                 pass
 
+        self.hit_count += 1
+        if self.hit_count == 1:
+            self.scale = 0.5
+
