@@ -26,14 +26,11 @@ def remove_collision_object(o):
             pairs[0].remove(o)
         if o in pairs[1]:
             pairs[1].remove(o)
-        if o in pairs[2]:
-            pairs[2].remove(o)
 
 def remove_object(o):
     for layer in world:
         if o in layer:
             layer.remove(o)
-            #collision pair에서도 제거
             remove_collision_object(o)
             return
 
@@ -75,6 +72,8 @@ def handle_collision():
     for group, pairs in collision_pairs.items():
         for a in pairs[0]:
             for b in pairs[1]:
+                if a is b:
+                    continue
                 if collide(a, b):
                     a.handle_collision(group, b)
                     b.handle_collision(group, a)
