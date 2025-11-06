@@ -72,5 +72,10 @@ class Zombie:
                 return
             self.just_hit = True
 
+            if hasattr(other, 'pop'):
+                other.pop()
+            else:
+                game_world.remove_object(other)
+
 
 
