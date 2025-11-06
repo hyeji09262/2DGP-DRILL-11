@@ -5,6 +5,7 @@ import game_framework
 import game_world
 
 from boy import Boy
+from game_world import add_collision_pair
 from grass import Grass
 from ball import Ball
 from zombie import Zombie
@@ -48,6 +49,10 @@ def init():
         game_world.add_collision_pair('zombie:ball',zombie, None)
         for ball in balls:
             game_world.add_collision_pair('zombie:ball',None,ball)
+
+    add_collision_pair('boy:zombie', boy, None)
+    for zombie in zombies:
+        add_collision_pair('boy:zombie', None, zombie)
 
 
 def update():
