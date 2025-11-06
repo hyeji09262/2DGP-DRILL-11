@@ -191,20 +191,5 @@ class Boy:
         elif group == 'boy:zombie' and isinstance(other, Zombie):
             game_framework.quit()
 
-        if hasattr(other, 'erase'):
-            other.erase()
-        else:
-            try:
-                game_world.remove_object(other)
-            except:
-                pass
 
-        self.hit_count += 1
-        if self.hit_count == 1:
-            self.scale = 0.5
-        else:
-            try:
-                game_world.remove_object(self)
-            except:
-                pass
 
